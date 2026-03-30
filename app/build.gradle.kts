@@ -4,6 +4,8 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 
     kotlin("plugin.serialization")
+    alias(libs.plugins.secrets.gradle.plugin)
+
 }
 
 android {
@@ -38,6 +40,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -74,6 +77,4 @@ dependencies {
     implementation("com.github.bumptech.glide:compose:1.0.0-beta07")
     //아이콘
     implementation("androidx.compose.material:material-icons-extended:1.7.8")
-
-    
 }

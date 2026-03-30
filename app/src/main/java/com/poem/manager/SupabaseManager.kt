@@ -19,12 +19,14 @@ import io.github.jan.supabase.postgrest.query.Order
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
+import com.poem.BuildConfig
 
 object SupabaseManager {
 
+
     val supabase = createSupabaseClient(
-        supabaseUrl = "https://yzgvabkxlhyzswixvila.supabase.co",
-        supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl6Z3ZhYmt4bGh5enN3aXh2aWxhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ4MjE2NzIsImV4cCI6MjA5MDM5NzY3Mn0.y-HdyZIXNQS88CRRq6xHjxgWKwj0KJbyn0Lo0gu4zM8"
+        supabaseUrl = BuildConfig.SUPABASE_URL,
+        supabaseKey = BuildConfig.SUPABASE_API_KEY
     ) {
         install(Auth.Companion)
         install(Postgrest.Companion)

@@ -6,3 +6,9 @@ plugins {
 
     kotlin("plugin.serialization") version "2.2.10"
 }
+
+buildscript {
+    dependencies {
+        classpath(libs.secrets.gradle.plugin)
+    }
+}
